@@ -1,0 +1,114 @@
+{
+  "patent": "data/example-patents/patent-claims-b.txt",
+  "chart": "data/example-claim-charts/claim-chart-b.pdf",
+  "patent_reference": {
+    "patent_number": "US8351319",
+    "claimed_priority_date": "2007-04-11"
+  },
+  "standards": [
+    {
+      "label": "[1]",
+      "standard": "3GPP TS 36.331",
+      "version": "V8.6.0",
+      "title": "Evolved Universal Terrestrial Radio Access (E-UTRA) Radio Resource Control (RRC); Protocol specification"
+    },
+    {
+      "label": "[2]",
+      "standard": "3GPP TS 36.211",
+      "version": "V8.7.0",
+      "title": "Evolved Universal Terrestrial Radio Access (E-UTRA); Physical Channels and Modulation"
+    }
+  ],
+  "label_source": "attorney_claim_chart",
+  "confidence_label_policy": "No high/medium/low confidence labels are assigned here. These are positive attorney-selected mappings from the source chart and should be used as expected retrieval/citation targets.",
+  "expected_mappings": [
+    {
+      "elements": ["1.1"],
+      "claim_text": "A method implemented by a radio base station in an Orthogonal Frequency Division Multiplexing (OFDM) system for assisting one or more mobile terminals in a first cell in measuring a reference signal transmitted in a neighboring cell, the method comprising:",
+      "mapping_type": "positive",
+      "attorney_confidence": "not_provided",
+      "standards": ["3GPP TS 36.211", "3GPP TS 36.331"],
+      "sections": [
+        {
+          "standard": "3GPP TS 36.211",
+          "section": "6.10.1",
+          "title": "Cell-specific reference signals"
+        },
+        {
+          "standard": "3GPP TS 36.331",
+          "section": "6.3.6",
+          "title": "Other information elements - NeighCellConfig"
+        }
+      ],
+      "source_chart_pages": [1, 2],
+      "notes": "The source chart maps the preamble/context to CRS transmission and RRC neighbour-cell configuration passages."
+    },
+    {
+      "elements": ["1.2"],
+      "claim_text": "transmitting a first reference signal carried by a first physical structure that is defined by a particular allocation of sub-frames, and OFDM symbols and sub-carriers within a sub-frame, for carrying the first reference signal",
+      "mapping_type": "positive",
+      "attorney_confidence": "not_provided",
+      "standards": ["3GPP TS 36.211"],
+      "sections": [
+        {
+          "standard": "3GPP TS 36.211",
+          "section": "6.10.1",
+          "title": "Cell-specific reference signals"
+        },
+        {
+          "standard": "3GPP TS 36.211",
+          "section": "6.10.1.2",
+          "title": "Mapping to resource elements"
+        },
+        {
+          "standard": "3GPP TS 36.211",
+          "section": "4",
+          "title": "Frame structure"
+        },
+        {
+          "standard": "3GPP TS 36.211",
+          "section": "4.1",
+          "title": "Frame structure type 1"
+        },
+        {
+          "standard": "3GPP TS 36.211",
+          "section": "4.2",
+          "title": "Frame structure type 2"
+        }
+      ],
+      "source_chart_pages": [2, 3, 4, 5, 6],
+      "notes": "The main mapping passages are 6.10.1 and 6.10.1.2; frame-structure sections are also cited for subframe/radio-frame allocation."
+    },
+    {
+      "elements": ["1.3", "1.4"],
+      "claim_text": "transmitting information indicative of a second physical structure, defined by an allocation different from that of the first physical structure, that carries a second reference signal transmitted in a second cell neighboring the first cell, wherein the information transmitted is not the second reference signal itself",
+      "mapping_type": "positive",
+      "attorney_confidence": "not_provided",
+      "standards": ["3GPP TS 36.331"],
+      "sections": [
+        {
+          "standard": "3GPP TS 36.331",
+          "section": "4.4",
+          "title": "Functions"
+        },
+        {
+          "standard": "3GPP TS 36.331",
+          "section": "5.2.1.1",
+          "title": "System information - General"
+        },
+        {
+          "standard": "3GPP TS 36.331",
+          "section": "6.3.1",
+          "title": "System information blocks"
+        },
+        {
+          "standard": "3GPP TS 36.331",
+          "section": "6.3.6",
+          "title": "Other information elements - NeighCellConfig"
+        }
+      ],
+      "source_chart_pages": [7, 8, 9],
+      "notes": "The parser splits the final wherein phrase into element 1.4, but the source chart treats it as part of the same final limitation."
+    }
+  ]
+}

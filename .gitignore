@@ -1,0 +1,29 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+build/
+dist/
+
+# Virtualenv
+.venv/
+venv/
+
+# Secrets
+.env
+
+# OS
+.DS_Store
+
+# Generated outputs
+outputs/*
+!outputs/.gitkeep
+
+# Local vector store / ingested data
+data/*.sqlite3
+
+# Copyrighted standards — never commit these (see data/standards/README.md)
+data/standards/*.pdf
+data/standards/*.doc
+data/standards/*.docx

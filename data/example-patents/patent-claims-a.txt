@@ -1,0 +1,7 @@
+ 
+A radio base station comprising:
+a transceiver;
+a processor; and
+a memory containing instructions executable by the processor to cause the radio base station to:
+transmit (S1), via the transceiver, a first cell-specific reference signal in a first cell within first radio resources that differ from second radio resources within which a second cell-specific reference signal is transmitted in a second cell neighboring the first cell; and
+transmit (S2), via the transceiver, resource information in the first cell indicative of the second radio resources within which the second cell-specific reference signal is transmitted in the second cell.

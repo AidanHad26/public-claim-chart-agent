@@ -1,0 +1,9 @@
+Title: LTE Uplink Scheduling Based on Buffer Status
+
+Abstract
+A wireless device reports uplink buffer information to a serving base station and receives an uplink grant that identifies transmission resources. The device uses the grant to generate a medium access control protocol data unit for transmission during a scheduled interval.
+
+Claims
+1. A method performed by a wireless device, comprising: detecting uplink data available for a logical channel; triggering a buffer status report indicating an amount of data awaiting uplink transmission; transmitting a scheduling request when no uplink resources are available; receiving an uplink grant from a serving cell for a transmission time interval; and generating a MAC protocol data unit using the uplink grant.
+
+2. The method of claim 1, wherein the MAC protocol data unit includes at least one MAC subheader and a corresponding service data unit.

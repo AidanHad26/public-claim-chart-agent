@@ -1,0 +1,23 @@
+[project]
+name = "claim-chart-agent"
+version = "0.1.0"
+description = "MVP patent claim charting agent for mapping claims to LTE-style standard passages."
+requires-python = ">=3.10"
+dependencies = []
+
+[project.scripts]
+claim-chart-agent = "claim_chart_agent.cli:main"
+claim-chart-ingest = "claim_chart_agent.ingest:main"
+claim-chart-production = "claim_chart_agent.generate_production:main"
+claim-chart-evaluate = "claim_chart_agent.evaluate:main"
+claim-chart-evaluate-outputs = "claim_chart_agent.evaluate_outputs:main"
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+
+[tool.setuptools.packages.find]
+where = ["src"]

@@ -1,0 +1,171 @@
+{
+  "patent": "data/example-patents/patent-claims-c.txt",
+  "chart": "data/example-claim-charts/claim-chart-c.pdf",
+  "patent_reference": {
+    "patent_number": "IN299989",
+    "claimed_priority_date": null
+  },
+  "standards": [
+    {
+      "label": null,
+      "standard": "3GPP TS 36.201",
+      "version": "V8.3.0",
+      "title": "Evolved Universal Terrestrial Radio Access (E-UTRA); LTE physical layer; General description"
+    },
+    {
+      "label": null,
+      "standard": "3GPP TS 36.213",
+      "version": "V8.8.0",
+      "title": "Evolved Universal Terrestrial Radio Access (E-UTRA); Physical layer procedures"
+    }
+  ],
+  "label_source": "attorney_claim_chart",
+  "confidence_label_policy": "No high/medium/low confidence labels are assigned here. These are positive attorney-selected mappings from the source chart and should be used as expected retrieval/citation targets.",
+  "expected_mappings": [
+    {
+      "elements": ["1.1"],
+      "claim_text": "Element (A) A method for a User Equipment (UE) to receive control information through a Physical Downlink Control Channel (PDCCH), the method comprising:",
+      "mapping_type": "positive",
+      "attorney_confidence": "not_provided",
+      "standards": ["3GPP TS 36.201", "3GPP TS 36.213"],
+      "sections": [
+        {
+          "standard": "3GPP TS 36.201",
+          "section": "1",
+          "title": "Scope"
+        },
+        {
+          "standard": "3GPP TS 36.201",
+          "section": "4",
+          "title": "General description of LTE Layer 1"
+        },
+        {
+          "standard": "3GPP TS 36.201",
+          "section": "4.1.1",
+          "title": "General Protocol Architecture"
+        },
+        {
+          "standard": "3GPP TS 36.213",
+          "section": "9",
+          "title": "Physical downlink control channel procedures"
+        },
+        {
+          "standard": "3GPP TS 36.213",
+          "section": "9.1",
+          "title": "UE procedure for determining physical downlink control channel assignment"
+        },
+        {
+          "standard": "3GPP TS 36.213",
+          "section": "9.1.1",
+          "title": "PDCCH Assignment Procedure"
+        }
+      ],
+      "source_chart_pages": [1, 2],
+      "notes": "The source chart cites TS 36.201 for UE/network physical-layer context and TS 36.213 for PDCCH assignment procedure."
+    },
+    {
+      "elements": ["1.2"],
+      "claim_text": "Element (B) receiving, at the UE, control information from a base station through the PDCCH in units of Control Channel Element (CCE) aggregations, each of the CCE aggregations including at least one CCE in a control region of a specific subframe",
+      "mapping_type": "positive",
+      "attorney_confidence": "not_provided",
+      "standards": ["3GPP TS 36.213"],
+      "sections": [
+        {
+          "standard": "3GPP TS 36.213",
+          "section": "9",
+          "title": "Physical downlink control channel procedures"
+        },
+        {
+          "standard": "3GPP TS 36.213",
+          "section": "9.1",
+          "title": "UE procedure for determining physical downlink control channel assignment"
+        },
+        {
+          "standard": "3GPP TS 36.213",
+          "section": "9.1.1",
+          "title": "PDCCH Assignment Procedure"
+        }
+      ],
+      "source_chart_pages": [3],
+      "notes": "The cited passage discusses the control region, CCEs, PDCCH candidates, and monitoring for control information."
+    },
+    {
+      "elements": ["1.3"],
+      "claim_text": "Element (C) decoding the received control information in units of search space including a start position in the specific subframe, wherein the start position is one of a number of possible start positions and is determined by using a specific index",
+      "mapping_type": "positive",
+      "attorney_confidence": "not_provided",
+      "standards": ["3GPP TS 36.213"],
+      "sections": [
+        {
+          "standard": "3GPP TS 36.213",
+          "section": "9",
+          "title": "Physical downlink control channel procedures"
+        },
+        {
+          "standard": "3GPP TS 36.213",
+          "section": "9.1",
+          "title": "UE procedure for determining physical downlink control channel assignment"
+        },
+        {
+          "standard": "3GPP TS 36.213",
+          "section": "9.1.1",
+          "title": "PDCCH Assignment Procedure"
+        }
+      ],
+      "source_chart_pages": [4],
+      "notes": "The cited passage defines search spaces and PDCCH candidates."
+    },
+    {
+      "elements": ["1.4"],
+      "claim_text": "Element (D) wherein the specific index is determined by performing a first modulo operation on a first resultant value using a first variable value C, such that the first resultant value is a first dividend and the first variable value C is a first divisor in the first modulo operation, and wherein the first variable value C corresponds to the number of possible start positions",
+      "mapping_type": "positive",
+      "attorney_confidence": "not_provided",
+      "standards": ["3GPP TS 36.213"],
+      "sections": [
+        {
+          "standard": "3GPP TS 36.213",
+          "section": "9",
+          "title": "Physical downlink control channel procedures"
+        },
+        {
+          "standard": "3GPP TS 36.213",
+          "section": "9.1",
+          "title": "UE procedure for determining physical downlink control channel assignment"
+        },
+        {
+          "standard": "3GPP TS 36.213",
+          "section": "9.1.1",
+          "title": "PDCCH Assignment Procedure"
+        }
+      ],
+      "source_chart_pages": [5, 6, 7],
+      "notes": "The source chart cites the PDCCH candidate/search-space formula, Table 9.1.1-1, and the UE-specific search-space variable definition."
+    },
+    {
+      "elements": ["1.5"],
+      "claim_text": "Element (E) wherein the first resultant value is determined by performing a second modulo operation on an input value using a first constant value D, such that the input value is a second dividend and the first constant value D is a second divisor in the second modulo operation",
+      "mapping_type": "positive",
+      "attorney_confidence": "not_provided",
+      "standards": ["3GPP TS 36.213"],
+      "sections": [
+        {
+          "standard": "3GPP TS 36.213",
+          "section": "9",
+          "title": "Physical downlink control channel procedures"
+        },
+        {
+          "standard": "3GPP TS 36.213",
+          "section": "9.1",
+          "title": "UE procedure for determining physical downlink control channel assignment"
+        },
+        {
+          "standard": "3GPP TS 36.213",
+          "section": "9.1.1",
+          "title": "PDCCH Assignment Procedure"
+        }
+      ],
+      "source_chart_pages": [8, 9],
+      "notes": "The source chart cites the same UE-specific search-space variable formula used for the modulo-operation limitations."
+    }
+  ]
+}
