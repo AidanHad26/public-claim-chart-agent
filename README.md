@@ -28,8 +28,8 @@ The project ships in two modes:
 Requires only **Python 3.10+**. No dependencies, no API key.
 
 ```bash
-git clone https://github.com/AidanHad26/patent-claim-chart-agent.git
-cd patent-claim-chart-agent
+git clone https://github.com/AidanHad26/public-claim-chart-agent.git
+cd public-claim-chart-agent
 
 # Launch the web demo
 PYTHONPATH=src python3 -m claim_chart_agent.app
