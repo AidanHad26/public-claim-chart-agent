@@ -10,6 +10,17 @@ retrieves the most relevant passages from a corpus of telecom standards (3GPP
 LTE / 5G NR), runs a per-element analysis pass, and exports the result as
 Markdown, HTML, and DOCX.
 
+> **The LLM is a component. The system is everything around it.**
+>
+> This project deliberately leans on three pillars rather than a raw prompt:
+>
+> - **Retrieval (RAG)** — every citation comes from the *actual* 3GPP standards
+>   in a local vector store, not from model memory. Real standards, not recall.
+> - **Skill** — the attorney's claim-charting method is encoded as a versioned
+>   playbook the agent reads on every run, so behavior is reusable and reviewable.
+> - **Evaluation** — a deterministic grader scores output against attorney charts,
+>   so improvements are measurable, not vibes.
+
 The project ships in two modes:
 
 - **Zero-setup web demo** — pure Python standard library, runs offline against a
@@ -20,6 +31,10 @@ The project ships in two modes:
 <p align="center">
   <img src="agent-flow-ui/screenshots/canvas.png" alt="Agent flow canvas" width="720">
 </p>
+
+> 📄 **Reviewing my application?** A walkthrough slide deck — problem, RAG
+> pipeline, skill design, architecture, and evaluation results — is here:
+> **[Patent Claim Chart Agent — presentation (PDF)](docs/Patent_Claim_Chart_Agent.pdf)**.
 
 ---
 
@@ -55,22 +70,80 @@ bundled, original sample corpus (`data/3gpp_lte_sample.jsonl`).
 
 ## How it works
 
-The pipeline is a small multi-agent design with clear separation of concerns:
+The pipeline is a multi-agent design that fans out one agent per claim element
+and fans back in through a coordinator:
 
-1. **`ClaimDecomposer`** extracts the title, abstract, claims, and the individual
-   elements within each claim.
-2. **`HybridRetriever`** ranks standard passages for each element using keyword
-   cosine similarity combined with character n-gram similarity (the production
-   path swaps in OpenAI embeddings over a local SQLite vector store).
-3. **`ClaimElementAgent`** analyzes one claim element at a time, seeing only that
-   element, the abstract, and its retrieved passages — keeping each judgment
-   scoped and auditable.
-4. **`CoordinatorAgent`** assembles the ordered, element-by-element final chart.
-5. **Exporters** render the chart to Markdown, HTML, and DOCX.
+1. **`ClaimDecomposer`** parses the claim into ordered rows (1.1, 1.2, 1.3 …),
+   preserving claim numbering and element boundaries.
+2. **Patent Context Agent** pulls the relevant snippets from the full patent for
+   each element so the analysis has the patent's own framing.
+3. **`HybridRetriever` (RAG)** retrieves the top-_k_ standard passages for each
+   element from the vector store — the evidence the agent is allowed to cite.
+4. **`ClaimElementAgent`** runs once per element — **retrieve → quote → rationale**
+   — seeing only that element, its patent context, and its retrieved passages.
+   This scoping is what keeps every chart row auditable.
+5. **`CoordinatorAgent`** stitches the per-element results back into row order,
+   merging evidence, alternatives, and confidence/review flags.
+6. **Exporters** render the chart to Markdown, HTML, and DOCX, cited and ready
+   for attorney review.
 
 The demo path is deterministic and dependency-free so a reviewer always gets the
 same output; the production path mirrors the same structure but uses real
 embeddings and an LLM for evidence-grounded analysis.
+
+---
+
+## Retrieval-Augmented Generation (RAG)
+
+Retrieval is the backbone of the system. A working set of 3GPP standards runs to
+**thousands of pages** of dense technical text, and each claim element has to map
+to the *exact* section that practices it — a needle in thousands of needles.
+Asking a model to recall that from memory is how you get confident, wrong, or
+unciteable answers. So the agent never relies on memory: it cites only what it
+retrieves.
+
+- **Local vector store** — `ingest.py` chunks the real 3GPP PDFs and stores them
+  in a **SQLite** vector store with **OpenAI embeddings** (`vector_store.py`).
+  Retrieval runs locally against your own ingested standards.
+- **Hybrid retrieval** — `HybridRetriever` (`retrieval.py`) blends *semantic*
+  similarity with *lexical / citation-style* matching (keyword cosine + character
+  n-gram overlap), returning the top-_k_ candidate passages per claim element.
+  For 3GPP work, exact section recall matters more than general topical
+  similarity, so lexical signal is weighted heavily.
+- **Evidence carries its citation** — every retrieved passage keeps its standard
+  number, version, section, title, page, and quote text, so each chart row points
+  back to a real, locatable source.
+- **Explainable** — the web UI exposes the retrieval alternatives behind each row,
+  so a reviewer can see *why* a passage was chosen and inspect the runners-up.
+
+The zero-setup demo uses the same retriever over a small bundled corpus
+(`data/3gpp_lte_sample.jsonl`) so you can watch RAG work with no API key; the
+production path points the identical interface at OpenAI embeddings over the full
+standards set.
+
+---
+
+## Skills — the attorney method as a versioned playbook
+
+Domain expertise lives in a **skill**, not buried in prompt strings. The
+claim-charting method an attorney would follow is written down as a reusable,
+versioned playbook the agent loads on **every run**.
+
+- **`skills/claim-charting/SKILL.md`** — the core methodology: how to decompose
+  claims, treat attorney charts as positive labels, retrieve and quote evidence,
+  analyze one element at a time, build the chart, and flag weak mappings for
+  review instead of silently dropping them.
+- **`skills/claim-charting/references/3gpp-lte-patterns.md`** — domain reference
+  patterns for LTE charts (label schema, section-recall hints, example claim
+  families).
+- **`skills.py`** loads the skill at runtime into structured guidance —
+  `system_guidance`, `retrieval_guidance`, and `coordinator_guidance` — that is
+  injected into the LLM system prompt (`openai_api.py`), the retriever, and the
+  coordinator respectively.
+
+Because the method is a file rather than scattered prompt text, it can be edited,
+diffed, and version-controlled like any other source — the same attorney playbook
+drives generation *and* the evaluation rubric, keeping the two consistent.
 
 ---
 
@@ -82,14 +155,21 @@ claim-chart-agent/
 │   ├── app.py                  # Web demo (stdlib http.server)
 │   ├── cli.py                  # CLI entry point
 │   ├── parser.py               # Claim decomposition
-│   ├── retrieval.py            # Hybrid keyword/n-gram retriever
+│   ├── patent_context.py       # Per-element patent context agent
+│   ├── retrieval.py            # Hybrid (semantic + lexical) RAG retriever
+│   ├── vector_store.py         # SQLite + OpenAI-embedding vector store
+│   ├── ingest.py               # Chunk + embed 3GPP PDFs into the store
+│   ├── skills.py               # Loads the claim-charting skill at runtime
 │   ├── agents.py               # Element + coordinator agents
-│   ├── vector_store.py         # SQLite vector store (production)
 │   ├── openai_api.py           # OpenAI calls (stdlib urllib, no SDK)
-│   ├── ingest.py               # Standards ingestion CLI
 │   ├── generate_production.py  # OpenAI-backed chart generation
-│   ├── evaluate.py             # Retrieval evaluation vs. labeled charts
+│   ├── evaluate.py             # Retrieval/section-recall evaluation
 │   └── exporters.py            # Markdown / HTML / DOCX export
+├── skills/
+│   └── claim-charting/
+│       ├── SKILL.md            # Attorney claim-charting method (the playbook)
+│       └── references/
+│           └── 3gpp-lte-patterns.md   # LTE charting domain patterns
 ├── data/
 │   ├── 3gpp_lte_sample.jsonl   # Bundled demo corpus (original paraphrases)
 │   ├── example-patents/        # Public patent claim text (USPTO/EPO)
@@ -154,8 +234,20 @@ PYTHONPATH=src .venv/bin/python -m claim_chart_agent.generate_production \
 
 ## Evaluation
 
-Retrieval quality is measured against attorney-style mapping labels in
-`data/example-labels/` (which standards/sections a human mapped each claim to):
+Quality is measured, not asserted. Each mapping is graded **0–3** against the
+attorney's expected `(standard, section)` citation: **3 = exact** (same citation,
+or matching table/figure/signal name, or high term overlap), **2 = equivalent**
+(related parent/child section), **1 = partial** (same standard, no shared
+section), **0 = mismatch**. Grading runs in two stages — a **deterministic** pass
+that extracts standards, sections, and signal names and computes overlap with no
+LLM, then an **LLM judge** that reads both evidence texts for any row not already
+scored 3 and decides technical equivalence, logging its reasoning.
+
+On the bundled evaluation set (3 patents, 11 attorney mappings), the agent matched
+the attorney's exact citation **9 of 11** times, with a combined LLM-judged average
+of **2.55 / 3** and net section match of **12 / 15**.
+
+Run it yourself against the labeled charts in `data/example-labels/`:
 
 ```bash
 PYTHONPATH=src .venv/bin/python -m claim_chart_agent.evaluate \
